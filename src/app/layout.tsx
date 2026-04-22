@@ -19,8 +19,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Sanal Müze Keşif - Usta Eserler",
-  description: "2D Müze Keşif Uygulaması",
+  title: "Gazi Üniversitesi Sanal Müze — 100. Yıl",
+  description: "Gazi Üniversitesi'nin kuruluşunun 100. yılına özel sanal müze deneyimi. 1926'dan bugüne, sanat ve tarih.",
 };
 
 export default function RootLayout({
