@@ -1,0 +1,33 @@
+export const NPCS_SPEECHES = [
+  "Işık kullanımı çok dramatik.",
+  "Rönesans'ın en iyi örneklerinden.",
+  "Bu fırça darbeleri çok cesur!",
+  "Kompozisyon harika.",
+  "Renklerin uyumu büyüleyici.",
+  "Detaylar inanılmaz...",
+  "Eserde derin bir hüzün var.",
+  "Sanatçının ruh halini yansıtıyor.",
+  "Başyapıt kelimesinin tam karşılığı.",
+  "Dokular çok gerçekçi hissettiriyor.",
+  "Bu renk geçişleri muhteşem.",
+  "Fırça darbeleri çok canlı.",
+  "Işık-gölge oyunu harika.",
+  "Perspektif kusursuz.",
+  "Figürler çok ifade edici.",
+  "Sanki canlanacak gibi...",
+  "Bu eseri daha önce hiç görmemiştim!",
+  "Gerçekten etkileyici bir çalışma.",
+  "Sanatçının dehası her detayda belli.",
+  "Bu tablo bana huzur veriyor.",
+];
+
+export const NPC_PLAYER_DIALOGUES = [
+  "Merhaba! Bu eseri nasıl buldunuz?",
+  "Sizce de harika değil mi?",
+  "Bu tablo hakkında ne düşünüyorsunuz?",
+  "Hangi eser daha çok ilginizi çekti?",
+  "Müze çok güzel değil mi?",
+  "Sanat sizi ne hissettiriyor?",
+  "Bu eserin hikayesini biliyor musunuz?",
+  "Sık sık buraya geliyor musunuz?",
+];
