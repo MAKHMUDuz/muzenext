@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { VT323, Cinzel, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import "../styles/museum.css";
 
 const vt323 = VT323({
   weight: "400",
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="tr" className={`${vt323.variable} ${cinzel.variable} ${playfair.variable}`}>
