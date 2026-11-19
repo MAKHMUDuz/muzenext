@@ -64,3 +64,4 @@ Ardından tarayıcınızda `http://localhost:3000` adresine gidin.
 ---
 
 ⭐ Bu proje ilginizi çektiyse yıldız atmayı unutmayın!
+Last modified: 2026-11-20
