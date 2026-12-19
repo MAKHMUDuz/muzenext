@@ -29,7 +29,7 @@ export function LoadingScreen({ loadingPercent }: LoadingScreenProps) {
           alt="Gazi Üniversitesi"
           width={80}
           height={80}
-          priority
+          preload
           className="mb-6 h-20 w-20 object-contain"
           style={{ filter: "drop-shadow(0 0 15px rgba(41, 128, 185, 0.3))" }}
         />

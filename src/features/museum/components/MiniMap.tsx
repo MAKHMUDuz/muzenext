@@ -12,10 +12,12 @@ interface MiniMapProps {
 
 export function MiniMap({ canvasRef, onToggle }: MiniMapProps) {
   return (
-    <div
+    <button
+      type="button"
       id="minimap-container"
-      className="pointer-events-auto w-52 cursor-pointer overflow-hidden rounded-xl border border-white/15 bg-[#141210]/95"
+      className="pointer-events-auto w-52 cursor-pointer overflow-hidden rounded-xl border border-white/15 bg-[#141210]/95 text-left"
       onClick={onToggle}
+      aria-label="Müze haritasını büyüt"
     >
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
         <span className="serif-font text-[9px] uppercase tracking-[2px] text-[#b4a58c]">
@@ -31,7 +33,9 @@ export function MiniMap({ canvasRef, onToggle }: MiniMapProps) {
         style={{ height: "130px" }}
         width={MINIMAP_CANVAS_WIDTH}
         height={MINIMAP_CANVAS_HEIGHT}
+        role="img"
+        aria-label="Müzedeki konumunuzu gösteren mini harita"
       />
-    </div>
+    </button>
   );
 }

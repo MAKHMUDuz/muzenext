@@ -54,7 +54,7 @@ export function CharacterSelect({
               alt="Gazi Üniversitesi Logosu"
               width={128}
               height={128}
-              priority
+              preload
               className="relative h-32 w-32 object-contain"
               style={{ filter: "drop-shadow(0 4px 30px rgba(30, 100, 180, 0.25))" }}
             />

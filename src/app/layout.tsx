@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { VT323, Cinzel, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import "../styles/museum.css";
+import "../features/detective/detective.css";
+import "../features/gazi-museum/gazi-museum.css";
 
 const vt323 = VT323({
   weight: "400",
@@ -21,8 +23,12 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Gazi Üniversitesi Sanal Müze — 100. Yıl",
-  description: "Gazi Üniversitesi'nin kuruluşunun 100. yılına özel sanal müze deneyimi. 1926'dan bugüne, sanat ve tarih.",
+  title: {
+    default: "Gazi Üniversitesi — Taşların Hafızası",
+    template: "%s · Gazi Üniversitesi",
+  },
+  description:
+    "1926'dan 2026'ya uzanan bir Cumhuriyet mirası: Gazi Üniversitesi tarihî Rektörlük binası ve Resim ve Heykel Müzesi koleksiyonunu keşfeden eğitsel dijital müze deneyimi.",
 };
 
 export default function RootLayout({

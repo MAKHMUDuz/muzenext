@@ -38,7 +38,7 @@ export function ArtworkPanel({
                 height={900}
                 sizes="60vw"
                 className="artwork-showcase-img"
-                priority
+                loading="eager"
               />
             </div>
             <div className="artwork-showcase-plaque">
@@ -50,7 +50,13 @@ export function ArtworkPanel({
       )}
 
       {/* Right info panel */}
-      <div className={`artwork-panel ${isOpen ? "open" : ""}`}>
+      <div
+        className={`artwork-panel ${isOpen ? "open" : ""}`}
+        role="dialog"
+        aria-modal={isOpen ? true : undefined}
+        aria-hidden={!isOpen}
+        aria-labelledby="artwork-panel-title"
+      >
         {artwork && (
           <div className="artwork-panel-inner">
             <div className="relative z-10 p-10 pb-16">
@@ -65,6 +71,7 @@ export function ArtworkPanel({
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-lg text-white/30 transition-all duration-300 hover:border-[#c9a962]/40 hover:text-[#c9a962]"
                   onClick={onClose}
+                  aria-label="Eser detayını kapat"
                 >
                   ✕
                 </button>
@@ -85,7 +92,10 @@ export function ArtworkPanel({
               <div className="panel-child mb-4">
                 <span className="category-tag">{artwork.room}</span>
               </div>
-              <h1 className="panel-child museum-font mt-2 mb-2 text-[28px] leading-tight tracking-[1px] text-white">
+              <h1
+                id="artwork-panel-title"
+                className="panel-child museum-font mt-2 mb-2 text-[28px] leading-tight tracking-[1px] text-white"
+              >
                 {artwork.title}
               </h1>
               <p className="panel-child serif-font mb-2 text-lg italic text-[#c9a962]">

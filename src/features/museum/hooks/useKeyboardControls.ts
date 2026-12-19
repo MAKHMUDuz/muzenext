@@ -27,10 +27,35 @@ export function useKeyboardControls({
   onCloseExpandedMap,
 }: UseKeyboardControlsArgs) {
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    keysRef.current[event.key.toLowerCase()] = true;
+    const key = event.key.toLowerCase();
+
+    if (event.key === "Escape") {
+      if (uiStateRef.current.artworkPanelOpen) {
+        onCloseArtworkPanel();
+      } else if (uiStateRef.current.isEncyclopediaOpen) {
+        onCloseEncyclopedia();
+      } else if (uiStateRef.current.isMapExpanded) {
+        onCloseExpandedMap();
+      }
+      return;
+    }
+
+    const target = event.target;
+    const isEditableTarget =
+      target instanceof HTMLElement &&
+      (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+    if (isEditableTarget) {
+      return;
+    }
+
+    if (event.repeat && ["m", "f3", "f11"].includes(key)) {
+      return;
+    }
+
+    keysRef.current[key] = true;
     initAudio();
 
-    if (event.key.toLowerCase() === "m") {
+    if (key === "m") {
       setIsMapExpanded((current) => !current);
     }
 
@@ -45,16 +70,6 @@ export function useKeyboardControls({
         void document.exitFullscreen();
       } else {
         void document.documentElement.requestFullscreen();
-      }
-    }
-
-    if (event.key === "Escape") {
-      if (uiStateRef.current.artworkPanelOpen) {
-        onCloseArtworkPanel();
-      } else if (uiStateRef.current.isEncyclopediaOpen) {
-        onCloseEncyclopedia();
-      } else if (uiStateRef.current.isMapExpanded) {
-        onCloseExpandedMap();
       }
     }
   });
@@ -72,12 +87,26 @@ export function useKeyboardControls({
       handleKeyUp(event);
     };
 
+    const clearPressedKeys = () => {
+      keysRef.current = {};
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        clearPressedKeys();
+      }
+    };
+
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", clearPressedKeys);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", clearPressedKeys);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      clearPressedKeys();
     };
-  }, []);
+  }, [keysRef]);
 }

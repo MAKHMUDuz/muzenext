@@ -22,10 +22,18 @@ export function EncyclopediaPanel({
   onSelectArtwork,
 }: EncyclopediaPanelProps) {
   return (
-    <div className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#0f0e0d]/98 p-12 backdrop-blur-xl">
+    <div
+      className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#0f0e0d]/98 p-12 backdrop-blur-xl"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="encyclopedia-title"
+    >
       <div className="mb-6 flex w-full max-w-5xl items-center justify-between border-b border-white/10 pb-6">
         <div>
-          <h2 className="museum-font text-4xl tracking-[6px] text-[#c9a962]">
+          <h2
+            id="encyclopedia-title"
+            className="museum-font text-4xl tracking-[6px] text-[#c9a962]"
+          >
             MÜZE ARŞİVİ
           </h2>
           <p className="serif-font mt-1 text-xs tracking-[2px] text-white/30">
@@ -33,8 +41,10 @@ export function EncyclopediaPanel({
           </p>
         </div>
         <button
+          type="button"
           className="text-4xl text-white/30 transition-colors duration-300 hover:text-[#c9a962]"
           onClick={onClose}
+          aria-label="Müze arşivini kapat"
         >
           ×
         </button>
@@ -65,10 +75,12 @@ export function EncyclopediaPanel({
       </div>
       <div className="grid w-full max-w-5xl grid-cols-2 gap-6 overflow-y-auto pr-4 pb-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {artworks.map((artwork) => (
-          <div
+          <button
+            type="button"
             key={artwork.id}
-            className="encyclopedia-item group cursor-pointer"
+            className="encyclopedia-item group cursor-pointer text-left"
             onClick={() => onSelectArtwork(artwork)}
+            aria-label={`${artwork.title} eserini aç`}
           >
             <div className="relative mb-3 aspect-square overflow-hidden rounded-lg border border-white/5 transition-colors duration-300 group-hover:border-[#c9a962]/40">
               <Image
@@ -85,7 +97,7 @@ export function EncyclopediaPanel({
             <p className="truncate text-[10px] uppercase tracking-[1px] text-[#8b7355]">
               {artwork.artist}
             </p>
-          </div>
+          </button>
         ))}
         {artworks.length === 0 && (
           <div className="col-span-full flex flex-col items-center justify-center py-24 text-center">

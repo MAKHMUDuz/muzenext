@@ -37,9 +37,11 @@ export function getWorldCoordinatesFromPointer(
   clientY: number,
   rect: DOMRect,
   camera: CameraState,
+  canvasWidth: number,
+  canvasHeight: number,
 ): { worldX: number; worldY: number } {
-  const clickX = clientX - rect.left;
-  const clickY = clientY - rect.top;
+  const clickX = (clientX - rect.left) * (canvasWidth / rect.width);
+  const clickY = (clientY - rect.top) * (canvasHeight / rect.height);
 
   return {
     worldX: clickX / camera.zoom + camera.x,

@@ -176,7 +176,13 @@ export function useMuseumGame() {
 
     const canvas = canvasRef.current;
     const rect = canvas?.getBoundingClientRect();
-    if (!canvas || !rect || mapRef.current.length === 0) {
+    if (
+      !canvas ||
+      !rect ||
+      rect.width <= 0 ||
+      rect.height <= 0 ||
+      mapRef.current.length === 0
+    ) {
       return;
     }
 
@@ -185,6 +191,8 @@ export function useMuseumGame() {
       event.clientY,
       rect,
       cameraRef.current,
+      canvas.width,
+      canvas.height,
     );
     const startTileX = Math.floor(playerRef.current.x / TILE_SIZE);
     const startTileY = Math.floor(playerRef.current.y / TILE_SIZE);
@@ -364,31 +372,39 @@ export function useMuseumGame() {
         }
       }
 
-      drawScene({
-        canvas,
-        camera: cameraRef.current,
-        map: mapRef.current,
-        decorations: decorationsRef.current,
-        artworks: artworksData,
-        npcs: npcsRef.current,
-        particles: particlesRef.current,
-        player: playerRef.current,
-        viewedArtworks: uiState.viewedArtworks,
-        nearArtwork: nearArtworkForDraw,
-        artworkApproach: artworkApproachRef.current,
-        loadedImages: loadedImagesRef.current,
-        gender: uiState.gender,
-        frameNow,
-      });
+      // The encyclopedia covers the whole viewport and the expanded map sits
+      // on a near-opaque backdrop, so the world canvas behind them is not
+      // visible. Skip those draws while they are open instead of burning a
+      // full-frame render every tick.
+      const worldHidden = uiState.isEncyclopediaOpen || uiState.isMapExpanded;
 
-      if (frameCountRef.current % 10 === 0) {
-        drawMinimap(minimapRef.current, minimapBackgroundRef, {
+      if (!worldHidden) {
+        drawScene({
+          canvas,
+          camera: cameraRef.current,
           map: mapRef.current,
-          viewedArtworks: uiState.viewedArtworks,
-          npcs: npcsRef.current,
-          player: playerRef.current,
+          decorations: decorationsRef.current,
           artworks: artworksData,
+          npcs: npcsRef.current,
+          particles: particlesRef.current,
+          player: playerRef.current,
+          viewedArtworks: uiState.viewedArtworks,
+          nearArtwork: nearArtworkForDraw,
+          artworkApproach: artworkApproachRef.current,
+          loadedImages: loadedImagesRef.current,
+          gender: uiState.gender,
+          frameNow,
         });
+
+        if (frameCountRef.current % 10 === 0) {
+          drawMinimap(minimapRef.current, minimapBackgroundRef, {
+            map: mapRef.current,
+            viewedArtworks: uiState.viewedArtworks,
+            npcs: npcsRef.current,
+            player: playerRef.current,
+            artworks: artworksData,
+          });
+        }
       }
 
       if (uiState.isMapExpanded) {
