@@ -1,84 +1,117 @@
-# Gazi Üniversitesi — Taşların Hafızası
+<div align="center">
 
-**1926'dan 2026'ya uzanan bir Cumhuriyet mirası.**
+# Gazi Üniversitesi · Taşların Hafızası
 
-Gazi Üniversitesi'nin tarihî Rektörlük binasını ve Resim ve Heykel Müzesi'nin
-gerçek koleksiyonunu keşfettiren, görev tabanlı, tarayıcıda oynanabilir eğitsel
-3B dijital müze deneyimi. Ankara'daki tarihî binanın Birinci Ulusal Mimarlık
-Dönemi'ne ait cephesini, avlusunu ve temsilî sergi salonunu birinci şahıs
-olarak gez; belgeleri topla, eserleri incele ve yüz yıllık mirası dijital arşiv
-defterinde birleştir.
+### Bir okulun hikâyesi. Bir üniversitenin mirası.
 
-## Rotalar
+**1926'dan 2026'ya uzanan Cumhuriyet mirasını, tarayıcıda oynanabilen 3B bir dijital müzede keşfet.**
 
-| Rota | İçerik |
-| --- | --- |
-| `/` | **Taşların Hafızası** (bu proje, 3B Gazi deneyimi) |
-| `/dedektif` | Eski “Sanat Tarihi Dedektifleri” 3B oyunu (korunur) |
-| `/klasik` | Klasik 2B sanal müze (korunur) |
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev/)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?logo=threedotjs)](https://threejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 
-## Özellikler
+[Özellikler](#deneyim) · [Kurulum](#kurulum) · [Kontroller](#kontroller) · [Proje yapısı](#proje-yapısı) · [Kaynaklar ve telif](#kaynaklar-ve-telif)
 
-- **Birinci şahıs keşif**: WASD/ok tuşları, Shift, E, fare ile bakış (tıkla-sürükle
-  veya işaretçi kilidi), zemine tıklayarak yürüme; mobilde sanal joystick, dokunmatik
-  kamera ve etkileşim düğmesi.
-- **Çarpışma sistemi**: duvar, sütun, ağaç ve mobilya için AABB + daire çözücü.
-- **Prosedürel 3B rekonstrüksiyon**: simetrik taş cephe, beş sivri kemerli mermer
-  revak, kapalı balkon, kubbeli gözlemevi, kiremit çatı, avlu; gerçek koleksiyon
-  eserleriyle dolu temsilî sergi salonu.
-- **7 bölüm + final**: Taşların Hafızası, Cumhuriyet'in Öğretmenleri (tarih
-  sıralama), Gözlemevinin Sırrı (kamera yukarı bakış + soru), Sanatın Doğuşu,
-  1937 Koleksiyonunun Yolculuğu (harita izleme + belge), Gazi'nin Sanatçıları ve
-  Yüz Yıllık Miras (dijital arşiv defteri).
-- **Kanıt / rozet / ilerleme**: `localStorage` (`gazi-taslarin-hafizasi:v1`),
-  eski kayıtları kaybetmeden temizleyen bir şema doğrulayıcı.
-- **Tarihî doğruluk**: her bilgi kaynak URL'siyle kayıtlıdır; kurgusal diyalog,
-  uydurulmuş Atatürk sözü veya doğrulanmamış iç mekân iddiası yoktur.
-- **Grafik**: WebGL2, ACES tone mapping, gölgeler, PMREM ortam ışığı, seçmeli
-  bloom, 5 kalite profili, adaptif çözünürlük ve gerçek FPS ölçümü.
-- **Opsiyonel sinematik ışın izleme**: `three-gpu-pathtracer` ile deneysel
-  dur-fotoğraf modu; cihaz desteklemezse dürüst bir mesajla gerçek zamanlı
-  profilde kalır.
-- **Ses**: tamamen prosedürel WebAudio (ortam, adım, belge, görev, menü); ilk
-  kullanıcı tıklamasından önce çalmaz; kapatılabilir ve seviyesi ayarlanabilir.
-- **Erişilebilirlik**: görünür odak, odak tuzağı olan modaller, `Esc`,
-  reduced-motion, ses kapatma, kontrast, yükleme ekranı ve WebGL yoksa hata
-  ekranı + 2B müzeye bağlantı.
+</div>
 
-## Çalıştırma
+---
+
+## Proje hakkında
+
+**Taşların Hafızası**, Gazi Üniversitesi'nin tarihî Rektörlük binasını ve Resim ve Heykel Müzesi koleksiyonunu anlatan, görev tabanlı bir dijital müze deneyimidir. Ziyaretçiler tarihî avluyu ve temsilî sergi alanını birinci şahıs bakış açısıyla gezer; eserleri inceler, belgeleri toplar ve üniversitenin yüz yıllık hikâyesini arşiv defterinde bir araya getirir.
+
+Oyundaki tarihî bilgiler kaynaklarıyla birlikte sunulur. Bina, Three.js ile hazırlanmış **prosedürel bir dijital rekonstrüksiyondur**; ölçülü mimari rölöve değildir. İç mekân ise temsili sergi alanı olarak tasarlanmıştır.
+
+<div align="center">
+
+| Açılış ekranı | Keşiften bir an |
+|:---:|:---:|
+| [![Taşların Hafızası açılış ekranı](docs/screenshots/title-desktop.png)](docs/screenshots/title-desktop.png) | [![Müzeye giriş ekranı](docs/screenshots/prologue-mobile.png)](docs/screenshots/prologue-mobile.png) |
+
+</div>
+
+## Deneyim
+
+- **3B keşif:** Klavye, fare ve dokunmatik kontrollerle avluda ve sergi alanında dolaş.
+- **Yedi bölüm ve final:** Tarihî durakları tamamla; zaman çizelgesi, gözlemevi ve koleksiyon görevlerinde ilerle.
+- **Gerçek koleksiyon:** Gazi Üniversitesi Resim ve Heykel Müzesi koleksiyonundan eserleri sanatçı ve eser bilgileriyle incele.
+- **Kanıtlar ve arşiv:** Belgeleri topla, rozetleri aç ve ilerlemeni tarayıcıda sakla.
+- **Uyarlanabilir grafik:** Beş kalite profili, adaptif çözünürlük, gölgeler ve isteğe bağlı deneysel ışın izleme.
+- **Erişilebilirlik ve mobil destek:** Dokunmatik kontroller, görünür odak, azaltılmış hareket tercihi, ses ayarı ve WebGL desteklenmediğinde alternatif müzeye yönlendirme.
+- **Prosedürel ses:** Ortam, adım ve etkileşim sesleri Web Audio ile oluşturulur; ses ayarlanabilir veya kapatılabilir.
+
+## Proje içindeki diğer rotalar
+
+| Rota | Deneyim |
+|---|---|
+| `/` | **Taşların Hafızası** — yeni 3B Gazi deneyimi |
+| `/dedektif` | Sanat Tarihi Dedektifleri — eski 3B oyun |
+| `/klasik` | Klasik 2B sanal müze |
+
+## Kurulum
+
+Gereksinimler: Node.js ve npm.
 
 ```bash
+git clone https://github.com/MAKHMUDuz/muzenext.git
+cd muzenext
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # üretim derlemesi
-npm start          # üretim sunucusu
-npm run lint
-npm run typecheck
-npm test           # Vitest (veri doğrulama + ilerleme mantığı + eski testler)
+npm run dev
 ```
 
-## Proje Yapısı
+Geliştirme sunucusu [`http://localhost:3000`](http://localhost:3000) adresinde açılır.
 
+### Kullanılabilir komutlar
+
+```bash
+npm run dev            # Geliştirme sunucusu
+npm run build          # Üretim derlemesi
+npm start              # Üretim sunucusu
+npm run lint           # ESLint
+npm test               # Vitest testleri
+npm run verify-assets  # Koleksiyon görsellerini doğrula
 ```
-src/features/gazi-museum/
-├── data/        # kaynaklar, olgular, zaman çizelgesi, koleksiyon, görevler, dünya
-├── engine/      # Three.js motoru: bina, iç mekân, ışık, oyuncu, etkileşim, ses, post
-├── missions/    # saf ilerleme mantığı + testler
-├── components/  # React arayüzü (HUD, paneller, mini oyunlar, dokunmatik)
-├── hooks/       # localStorage ilerlemesi, reduced-motion
-└── gazi-museum.css
-docs/HISTORICAL_RESEARCH.md   # kaynaklar, doğrulama, rekonstrüksiyon varsayımları
-public/collection/           # resmî müze sayfalarından alınan eser görselleri
+
+## Kontroller
+
+| Eylem | Bilgisayar | Dokunmatik |
+|---|---|---|
+| Yürü | `W A S D` veya ok tuşları | Sol alttaki sanal çubuk |
+| Koş | `Shift` | — |
+| Etrafına bak | Sahneye tıkla ve fareyi hareket ettir; gerekirse sürükle | Ekranda sürükle |
+| Nesneyle etkileş | `E` veya nesneye tıkla | İncele düğmesi |
+| Zemine tıklayarak yürü | Zemine sol tıkla | — |
+| Menü / paneli kapat | `Esc` | Menü düğmesi |
+
+## Proje yapısı
+
+```text
+src/
+├── app/                         # Next.js sayfaları ve rotalar
+└── features/
+    ├── gazi-museum/             # Taşların Hafızası: 3B motor, görevler ve arayüz
+    │   ├── data/                # Tarih, koleksiyon, görev ve dünya verileri
+    │   ├── engine/              # Three.js sahnesi, oyuncu, ışık ve ses
+    │   ├── missions/            # İlerleme mantığı ve testler
+    │   └── components/          # HUD, paneller ve mini oyunlar
+    ├── detective/               # Sanat Tarihi Dedektifleri
+    └── museum/                  # Klasik 2B müze
+docs/
+├── HISTORICAL_RESEARCH.md       # Tarihî kaynaklar ve doğrulama notları
+└── screenshots/                # README ekran görüntüleri
 ```
 
-## Tarihî Kaynaklar ve Telif
+## Kaynaklar ve telif
 
-Tarihî bilgiler Gazi Üniversitesi'nin resmî Tarihçe, Binamızın Tarihi, Müze
-Hakkında ve Müze Koleksiyonu sayfaları ile 2023 koleksiyon kataloğuna dayanır.
-Ayrıntılı kaynak listesi ve çelişki notları için
-[`docs/HISTORICAL_RESEARCH.md`](docs/HISTORICAL_RESEARCH.md) dosyasına bakın.
+Tarihî bilgiler Gazi Üniversitesi'nin resmî tarihçe ve bina sayfalarına, Resim ve Heykel Müzesi'nin koleksiyon bilgilerine ve 2023 koleksiyon kataloğuna dayanır. Kaynak listesi, doğrulama durumu ve rekonstrüksiyon varsayımları için [`docs/HISTORICAL_RESEARCH.md`](docs/HISTORICAL_RESEARCH.md) dosyasına bakın.
 
-Eser görselleri Gazi Üniversitesi Resim ve Heykel Müzesi'nin resmî sanatçı
-sayfalarından alınmıştır ve eserler Gazi Üniversitesi'ne aittir; **yayın öncesi
-kullanım izni alınmalıdır**. 3B bina prosedürel bir dijital rekonstrüksiyondur,
-ölçülü rölöve değildir.
+> Koleksiyondaki eser görselleri Gazi Üniversitesi Resim ve Heykel Müzesi'nin resmî sanatçı sayfalarından alınmıştır. Eserler ve görseller Gazi Üniversitesi'ne aittir; projeyi yayımlamadan önce kullanım izni alınmalıdır.
+
+---
+
+<div align="center">
+
+**Gazi Üniversitesi'nin yüz yıllık mirasını keşfet.**
+
+</div>
